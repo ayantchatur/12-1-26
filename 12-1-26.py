@@ -22,6 +22,12 @@ def inorderTransversal(root):
         print(root.data)
         inorderTransversal(root.rightNode)
 
+def maxVal(node):
+    current=node
+    while current.rightNode != None:
+        current=current.rightNode
+    return current
+
 def delete(root,key):
     if root==None:
         return root
@@ -29,15 +35,27 @@ def delete(root,key):
         root.leftNode=delete(root.leftNode,key)
     elif key>root.data:
         root.rightNode=delete(root.rightNode,key)
-    elif key==root.data:
+    else:
         if root.leftNode == None and root.rightNode == None:
             return None
         elif root.leftNode == None and root.rightNode != None:
-            return root.rightNode
+            temp=root.rightNode
+            root=None
+            return temp
         elif root.leftNode !=None:
-            root.leftNode.rightNode=root.rightNode
-            return root.leftNode
-        
+            temp=root.leftNode
+            maxVal(temp).rightNode=root.rightNode
+            root=None
+            return temp
+
+def search(root, key):
+    if root==None:
+        return "Not found"
+    elif root.data == key:
+        return "Found"
+    if key < root.data:
+        return search(root.leftNode, key)
+    return search(root.rightNode, key)
 
 root=insertion(20)
 root=insertion(4,root)
@@ -47,6 +65,8 @@ root=insertion(26,root)
 root=insertion(25,root)
 root=insertion(100,root)
 root=insertion(3,root)
-delete(root, 4)
+root=delete(root, 20)
+
+print(search(root,26))
 
 inorderTransversal(root)
